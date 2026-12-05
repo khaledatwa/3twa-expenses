@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#9FE870">
+<meta name="robots" content="noindex, nofollow">
+<title>3twa Expenses</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lime:#9FE870; --forest:#163300; --ink:#0E0F0C; --mute:#454745;
+    --white:#FFFFFF; --mint:#E2F6D5; --sky:#A0E1E1; --sun:#FFEB69;
+    --tint:rgba(22,51,0,.08); --line:#E8EBE6;
+  }
+  *{box-sizing:border-box}
+  html{background:var(--lime)}
+  body{margin:0;color:var(--forest);font-family:'Inter',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5}
+  .page{max-width:1120px;margin:0 auto;padding:18px 20px 80px}
+  .num{font-variant-numeric:tabular-nums}
+  .big{font-family:'Inter Tight','Inter',sans-serif;font-weight:900;letter-spacing:-.04em}
+  svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .hidden{display:none!important}
+
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:1.35rem;letter-spacing:-.03em;line-height:1}
+  .pill{display:inline-flex;align-items:center;gap:6px;font:inherit;font-weight:600;font-size:.92rem;border:0;border-radius:999px;
+        padding:9px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+  .pill.dark{background:var(--forest);color:var(--lime)}
+  .pill.soft{background:var(--tint);color:var(--forest)}
+  .pill:empty{display:none}
+
+  .art{display:block;width:min(260px,62vw);margin:0 auto -4px;animation:float 6s ease-in-out infinite}
+  .art svg{display:block;width:100%;height:auto}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(2deg)}}
+  @media (prefers-reduced-motion:reduce){.art{animation:none}}
+
+  .hero{text-align:center;padding:20px 0 44px}
+  .hero h1{margin:0;font-family:'Inter Tight',sans-serif;font-weight:900;text-transform:uppercase;line-height:.88;letter-spacing:-.045em;
+           font-size:clamp(3.6rem,17vw,8.2rem)}
+  .hero h1 .l1{display:block;font-size:.5em;letter-spacing:-.03em;line-height:1.05}
+  .hero h1 small{font-size:.36em;letter-spacing:-.02em;margin-left:.12em}
+  .hero p{max-width:520px;margin:22px auto 0;font-size:1.1rem;font-weight:500;line-height:1.6}
+  .hero .ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+  .state{text-align:center;max-width:440px;margin:14vh auto 0;font-size:1.08rem;font-weight:500;line-height:1.7}
+  .state b{display:block;font-family:'Inter Tight',sans-serif;font-weight:900;text-transform:uppercase;font-size:2.6rem;line-height:.95;letter-spacing:-.04em;margin-bottom:12px}
+
+  .trio{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:20px;align-items:stretch}
+  .card{border-radius:28px;padding:26px 24px;min-height:360px;display:flex;flex-direction:column}
+  .card h2{margin:0;font-size:1.45rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+  .card .d{margin:10px 0 0;font-size:1rem;line-height:1.6}
+  .card.forest{background:var(--forest);color:var(--white)}
+  .card.forest h2{color:var(--lime)}
+  .card.white{background:var(--white);color:var(--ink)}
+  .card.white h2{color:var(--forest)}
+  .card.sky{background:var(--sky);color:var(--ink)}
+
+  .gold-v{margin-top:auto;padding-top:28px}
+  .gold-v .big{font-size:3.2rem;line-height:1;color:var(--lime)}
+  .gold-v .big small{font-size:.38em;margin-left:.2em;letter-spacing:0}
+  .bars{display:grid;gap:8px;margin-top:16px}
+  .bars div{display:flex;justify-content:space-between;background:rgba(159,232,112,.12);border-radius:14px;padding:10px 14px;font-weight:500}
+
+  .amount{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .amount span{font-size:.85rem;color:var(--mute)}
+  .amount .big{font-size:3rem;line-height:.9;color:var(--forest)}
+  .lines{display:grid;gap:4px;margin-top:8px}
+  .line{display:grid;grid-template-columns:44px 1fr auto;gap:0 12px;align-items:center;padding:8px 0}
+  .line .ico{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--forest)}
+  .line span{font-size:.82rem;color:var(--mute);display:block}
+  .line b{font-weight:600;font-size:1rem}
+  .line .v{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+  .line .v.pos{color:#2F7A12}
+
+  .cash-pill{margin-top:auto;background:var(--forest);color:var(--white);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;gap:12px}
+  .cash-pill .big{font-size:2.3rem;line-height:1}
+  .cash-pill i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center}
+
+  .sec{margin-top:72px}
+  .sec > h3{margin:0 0 20px;font-family:'Inter Tight',sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.045em;
+            font-size:clamp(2.4rem,8vw,4rem);line-height:.9;text-align:center}
+  .months{display:flex;gap:8px;overflow-x:auto;justify-content:center;margin:0 -20px 22px;padding:0 20px 2px;scrollbar-width:none}
+  .months::-webkit-scrollbar{display:none}
+  .months button{flex:none}
+  .months button[aria-pressed="true"]{background:var(--forest);color:var(--lime)}
+  button:focus-visible,a:focus-visible,.q:focus-visible{outline:3px solid var(--forest);outline-offset:2px}
+
+  .panel{background:var(--white);color:var(--ink);border-radius:28px;padding:10px 24px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .row{display:grid;grid-template-columns:44px 1fr auto;gap:2px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .row:last-child{border-bottom:0}
+  .row .ico{grid-row:1/3;width:44px;height:44px;border-radius:50%;background:var(--mint);color:var(--forest);display:grid;place-items:center}
+  .row .t{font-weight:600;color:var(--forest);min-width:0;overflow-wrap:anywhere}
+  .row .s{grid-column:2;color:var(--mute);font-size:.84rem}
+  .row .a{grid-row:1/3;grid-column:3;font-weight:600;text-align:right}
+  .row .a.in{color:#2F7A12}
+  .row.in .ico{background:var(--lime)}
+  .row.sav .ico{background:var(--sun)}
+  .meter{grid-column:2/4;height:8px;border-radius:4px;background:var(--mint);overflow:hidden;margin-top:6px}
+  .meter span{display:block;height:100%;background:var(--forest);border-radius:4px}
+
+  .chart{background:var(--sky);border-radius:28px;padding:24px}
+  .chart h4{margin:0 0 16px;font-size:1.1rem;font-weight:600;color:var(--ink)}
+  .days{display:flex;align-items:flex-end;gap:3px;height:150px}
+  .days span{flex:1;background:var(--forest);border-radius:5px 5px 1px 1px}
+  .days span.zero{background:rgba(22,51,0,.15);height:3px!important}
+  .days span.today{background:var(--white)}
+  .axis{display:flex;justify-content:space-between;color:var(--forest);font-size:.78rem;margin-top:8px;opacity:.7}
+  .year{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;align-items:end;height:150px}
+  .year .col{display:flex;gap:2px;align-items:flex-end;height:100%}
+  .year .col span{flex:1;border-radius:5px 5px 1px 1px}
+  .year .i{background:var(--white)} .year .e{background:var(--forest)}
+  .year-axis{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;color:var(--forest);font-size:.7rem;text-align:center;margin-top:8px;opacity:.7}
+  .legend{display:flex;gap:16px;color:var(--forest);font-size:.84rem;margin-top:12px;font-weight:500}
+  .legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+
+  .q{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--white);border:0;border-radius:999px;padding:14px 22px;margin-bottom:14px}
+  .q::placeholder{color:var(--mute)}
+  .day-h{color:var(--mute);font-weight:600;font-size:.85rem;padding:18px 0 4px}
+  .empty{color:var(--mute);padding:22px 0;margin:0}
+
+  @media (max-width:900px){
+    .trio{grid-template-columns:1fr}
+    .card{min-height:0}
+    .two{grid-template-columns:1fr}
+    .months{justify-content:flex-start}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <nav class="nav">
+    <div class="brand">3twa Expenses</div>
+    <span class="pill soft" id="date"></span>
+  </nav>
+
+  <div class="state hidden" id="state"></div>
+  <div id="app" class="hidden">
+  <header class="hero">
+    <div class="art" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <radialGradient id="gb" cx="38%" cy="32%" r="75%">
+      <stop offset="0" stop-color="#C9F3EE"/>
+      <stop offset=".35" stop-color="#4FC3C9"/>
+      <stop offset=".7" stop-color="#2F6FB8"/>
+      <stop offset="1" stop-color="#1D3F7A"/>
+    </radialGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8FD67A"/>
+      <stop offset="1" stop-color="#2E8C5A"/>
+    </linearGradient>
+    <radialGradient id="shade" cx="70%" cy="75%" r="70%">
+      <stop offset=".55" stop-color="#0B1E3D" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0B1E3D" stop-opacity=".45"/>
+    </radialGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFE9A3"/>
+      <stop offset=".45" stop-color="#F2C14E"/>
+      <stop offset="1" stop-color="#C98A1B"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A86F12"/>
+      <stop offset="1" stop-color="#D99A26"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="ball"><circle cx="200" cy="200" r="122"/></clipPath>
+    <symbol id="c" viewBox="-50 -50 100 100">
+      <ellipse cx="4" cy="0" rx="44" ry="46" fill="url(#edge)"/>
+      <ellipse cx="0" cy="0" rx="44" ry="46" fill="url(#coin)"/>
+      <ellipse cx="0" cy="0" rx="34" ry="36" fill="none" stroke="#B57B16" stroke-width="2.5" opacity=".7"/>
+      <text x="0" y="14" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="900" font-size="38" fill="#A8700F">£</text>
+      <ellipse cx="-14" cy="-18" rx="12" ry="6" fill="#fff" opacity=".45" transform="rotate(-35 -14 -18)"/>
+    </symbol>
+  </defs>
+
+  <!-- الكرة -->
+  <circle cx="200" cy="200" r="122" fill="url(#gb)"/>
+  <g clip-path="url(#ball)">
+    <path d="M118 150c22-30 60-34 82-20s18 40-6 52-44 6-58 22-34 4-30-18 4-22 12-36z" fill="url(#land)" opacity=".9" filter="url(#soft)"/>
+    <path d="M232 104c30-6 64 14 74 40s-14 30-34 26-30 10-46-2-26-58 6-64z" fill="#7BCF8E" opacity=".75" filter="url(#soft)"/>
+    <path d="M214 232c26-8 62 4 76 28s-6 48-36 52-58-12-62-34 0-40 22-46z" fill="#3E9A6B" opacity=".8" filter="url(#soft)"/>
+    <path d="M96 236c18 6 40 26 40 46s-22 30-40 20-28-36-22-52 8-18 22-14z" fill="#9AD9C7" opacity=".7" filter="url(#soft)"/>
+    <path d="M150 300c30 4 70-2 96-18" stroke="#C9B6F2" stroke-width="10" fill="none" opacity=".45" filter="url(#soft)"/>
+    <path d="M170 90c20 10 50 12 72 4" stroke="#E7F7FF" stroke-width="8" fill="none" opacity=".55" filter="url(#soft)"/>
+    <circle cx="200" cy="200" r="122" fill="url(#shade)"/>
+    <ellipse cx="160" cy="140" rx="46" ry="26" fill="#fff" opacity=".22" transform="rotate(-30 160 140)" filter="url(#soft)"/>
+  </g>
+
+  <!-- العملات -->
+  <use href="#c" x="22" y="262" width="80" height="80"/>
+  <use href="#c" x="74" y="236" width="80" height="80"/>
+  <use href="#c" transform="translate(166 210) scale(.36 1)" x="-40" y="-40" width="80" height="80"/>
+  <use href="#c" transform="translate(236 182) scale(.42 1)" x="-40" y="-40" width="80" height="80"/>
+  <use href="#c" transform="translate(300 152) scale(.7 1)" x="-40" y="-40" width="80" height="80"/>
+  <use href="#c" x="300" y="96" width="80" height="80"/>
+</svg></div>
+    <h1><span class="l1">You have</span><span class="num" id="total"></span><small>EGP</small></h1>
+    <p id="heroP"></p>
+    <div class="ctas">
+      <a class="pill dark" href="#spend">This month</a>
+      <a class="pill soft" href="#tx">All transactions</a>
+    </div>
+  </header>
+
+  <div class="trio">
+    <div class="card forest">
+      <h2>Your gold at jeweller prices</h2>
+      <p class="d" id="goldD"></p>
+      <div class="gold-v">
+        <div class="big"><span class="num" id="goldV"></span><small>EGP</small></div>
+        <div class="bars" id="goldBars"></div>
+      </div>
+    </div>
+
+    <div class="card white">
+      <h2 id="monthT"></h2>
+      <p class="d" id="monthD"></p>
+      <div class="amount"><div><span>Spent</span></div><div class="big num" id="spent"></div></div>
+      <div class="lines">
+        <div class="line"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M7 7l10 10M17 9v8H9"/></svg></span><div><span>Income</span><b id="incL">This month</b></div><div class="v num" id="fInc"></div></div>
+        <div class="line"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></svg></span><div><span>Average</span><b>Per day</b></div><div class="v num" id="fAvg"></div></div>
+        <div class="line"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></span><div><span id="fNetL"></span><b>After spending</b></div><div class="v num" id="fNet"></div></div>
+      </div>
+    </div>
+
+    <div class="card sky">
+      <h2>Cash on hand</h2>
+      <p class="d">Everything that came in, minus everything that went out. Savings included.</p>
+      <div class="cash-pill"><span class="big num" id="cashV"></span><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i></div>
+    </div>
+  </div>
+
+  <section class="sec" id="spend">
+    <h3>Where it went</h3>
+    <nav class="months" id="months" aria-label="Pick a month"></nav>
+    <div class="two">
+      <div class="panel"><div id="cats"></div></div>
+      <div style="display:grid;gap:20px">
+        <div class="chart"><h4>Spending per day</h4><div class="days" id="days"></div><div class="axis"><span>1</span><span id="lastDay"></span></div></div>
+        <div class="chart"><h4>Last 12 months</h4><div class="year" id="year"></div><div class="year-axis" id="yearAxis"></div>
+          <div class="legend"><span><i style="background:var(--white)"></i>Income</span><span><i style="background:var(--forest)"></i>Spending</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="tx">
+    <h3>Transactions</h3>
+    <input class="q" id="q" type="search" placeholder="Search by category or note">
+    <div class="panel" id="list"></div>
+  </section>
+  </div>
+</main>
+
+<script>
+// لو الصفحة جاية من Apps Script البيانات بتكون جواها، ولو من اللينك المستقل بتتجاب بالـ fetch
+const INLINE = /*DATA*/null/*END*/;
+const EXEC = 'https://script.google.com/macros/s/AKfycbyUc2AK7ifEAqJunrf6klOmGVb0S11FcrzKhPXA8G6xU6IT0nbtVwgXomSohtnoBcrT/exec';
+
+const $ = id => document.getElementById(id);
+const n0 = v => Math.round(Number(v) || 0).toLocaleString('en-US');
+const n2 = v => (Math.round((Number(v) || 0) * 100) / 100).toLocaleString('en-US');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const M_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const M_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const mName = k => M_LONG[+k.slice(5,7)-1] || k;
+const mShort = k => M_SHORT[+k.slice(5,7)-1] || k;
+// أسماء التصنيفات بالإنجليزي
+const EN = {'أكل وشرب':'Food & drinks','مواصلات':'Transport','فواتير':'Bills','سكن':'Housing','بيت وبقالة':'Groceries','تسوق':'Shopping','صحة':'Health','ترفيه':'Entertainment','تعليم':'Education','هدايا ومناسبات':'Gifts & occasions','أخرى':'Other','تحويشة':'Savings','مرتب':'Salary','فريلانس':'Freelance','بونص':'Bonus','دخل آخر':'Other income'};
+const cat = c => EN[c] || c;
+
+const P = {
+  'أكل وشرب':'M7 3v7M5 3v4a2 2 0 0 0 4 0V3M7 10v11M17 3c-2 1.5-2.5 4-2.5 6.5S15.5 12 17 12v9',
+  'مواصلات':'M4 16v-3l2-5h12l2 5v3zM7 19v-3M17 19v-3M7.5 13h.01M16.5 13h.01',
+  'فواتير':'M13 2 4 14h7l-1 8 9-12h-7z',
+  'سكن':'M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5',
+  'بيت وبقالة':'M3 4h2l2.4 11h10.1L20 8H6.4M9 20h.01M17 20h.01',
+  'تسوق':'M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0',
+  'صحة':'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  'ترفيه':'M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4zM14 7v10',
+  'تعليم':'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5',
+  'هدايا ومناسبات':'M4 10h16v10H4zM3 7h18v3H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0',
+  'تحويشة':'M3 19h8l1-4H4zM12 19h8l-1-4h-8zM7.5 15h8l-1-4h-6z',
+  _in:'M17 7 7 17M7 9v8h8',
+  _other:'M6 12h.01M12 12h.01M18 12h.01',
+};
+const icon = (c,t) => `<svg class="ic" viewBox="0 0 24 24"><path d="${P[c] || (t==='i' ? P._in : P._other)}"/></svg>`;
+
+let D = null, rows = [], G = null, SAV = 'تحويشة', thisMonth = '', today = '', months = [], cur = '';
+
+function start(data){
+  D = data;
+  rows = Array.isArray(data.rows) ? data.rows.filter(r => r && r.d && r.a) : [];
+  G = data.gold || {};
+  G.lines = Array.isArray(G.lines) ? G.lines : [];
+  SAV = data.savings || 'تحويشة';
+  today = data.today || new Date().toISOString().slice(0,10);
+  thisMonth = today.slice(0,7);
+  months = [...new Set(rows.map(r => r.d.slice(0,7)).concat(thisMonth))].sort().reverse();
+  if (!months.includes(cur)) cur = thisMonth;
+
+  $('state').classList.add('hidden');
+  $('app').classList.remove('hidden');
+
+  const cash = rows.reduce((s,r) => s + (r.t==='i' ? r.a : -r.a), 0);
+  const gold = Number(G.value) || 0;
+  $('total').textContent = n0(cash + gold);
+  $('heroP').textContent = G.grams ? `${n0(gold)} in gold and ${n0(cash)} in cash` : `${n0(cash)} in cash. No gold logged yet.`;
+  const [y,m,d] = today.split('-');
+  setStamp(`${+d} ${M_SHORT[+m-1]} ${y}`);
+  $('goldV').textContent = n0(gold);
+  $('goldD').textContent = G.grams
+    ? `${n2(G.grams)} g, valued at what a jeweller would pay you today.`
+    : 'No gold logged yet. Tell the bot how much gold you have and it shows up here.';
+  $('goldBars').innerHTML = G.lines.map(l => `<div><span>${esc(l.karat)}K</span><span class="num">${n2(l.grams)} g</span></div>`).join('');
+  $('cashV').textContent = n0(cash);
+
+  drawYear();
+  drawMonths();
+  render();
+}
+
+function setStamp(t){ $('date').textContent = t; }
+
+function drawMonths(){
+  $('months').innerHTML = months.map(k =>
+    `<button type="button" class="pill soft" data-k="${k}" aria-pressed="${k===cur}">${k.slice(0,4)!==thisMonth.slice(0,4) ? mShort(k)+' '+k.slice(0,4) : mName(k)}</button>`).join('');
+}
+
+function drawYear(){
+  const [y,m] = thisMonth.split('-').map(Number), keys = [];
+  for (let i=11;i>=0;i--){ const d = new Date(y,m-1-i,1); keys.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); }
+  const sum = (k,t) => rows.filter(r => r.t===t && r.c!==SAV && r.d.startsWith(k)).reduce((s,r)=>s+r.a,0);
+  const inc = keys.map(k=>sum(k,'i')), exp = keys.map(k=>sum(k,'e'));
+  const max = Math.max(1,...inc,...exp);
+  $('year').innerHTML = keys.map((k,i) => `<div class="col" title="${mName(k)}: income ${n0(inc[i])}, spending ${n0(exp[i])}">
+    <span class="i" style="height:${inc[i]/max*100}%"></span><span class="e" style="height:${exp[i]/max*100}%"></span></div>`).join('');
+  $('yearAxis').innerHTML = keys.map(k => `<span>${mShort(k).slice(0,1)}</span>`).join('');
+}
+
+function render(){
+  const all = rows.filter(r => r.d.startsWith(cur));
+  const mr = all.filter(r => r.c !== SAV);
+  const inc = mr.filter(r=>r.t==='i').reduce((s,r)=>s+r.a,0);
+  const exp = mr.filter(r=>r.t==='e').reduce((s,r)=>s+r.a,0);
+  const [y,m] = cur.split('-').map(Number);
+  const dim = new Date(y,m,0).getDate();
+  const isNow = cur===thisMonth;
+  const soFar = isNow ? Math.max(1, +today.slice(8,10)) : dim;
+  const net = inc - exp;
+
+  const ne = mr.filter(r=>r.t==='e').length, ni = mr.filter(r=>r.t==='i').length;
+  $('monthT').textContent = isNow ? 'This month so far' : `${mName(cur)} ${cur.slice(0,4)}`;
+  $('incL').textContent = isNow ? 'This month' : mName(cur);
+  $('monthD').textContent = mr.length ? `${ne} ${ne===1?'expense':'expenses'} and ${ni} ${ni===1?'income':'incomes'} logged.` : 'Nothing logged this month.';
+  $('spent').textContent = n0(exp);
+  $('fInc').textContent = n0(inc);
+  $('fAvg').textContent = n0(exp / soFar);
+  $('fNetL').textContent = net >= 0 ? 'Left over' : 'Overspent';
+  $('fNet').textContent = n0(Math.abs(net));
+  $('fNet').className = 'v num' + (net > 0 ? ' pos' : '');
+
+  const byCat = {}, cnt = {};
+  mr.filter(r=>r.t==='e').forEach(r => { byCat[r.c] = (byCat[r.c]||0) + r.a; cnt[r.c] = (cnt[r.c]||0) + 1; });
+  const cats = Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
+  const top = cats.length ? cats[0][1] : 1;
+  $('cats').innerHTML = cats.length
+    ? cats.map(([c,v]) => `<div class="row"><span class="ico">${icon(c,'e')}</span><span class="t">${esc(cat(c))}</span>
+        <span class="a num">${n0(v)}</span><span class="s">${exp ? Math.round(v/exp*100) : 0}% of spending, ${cnt[c]} ${cnt[c]===1?'transaction':'transactions'}</span>
+        <div class="meter"><span style="width:${v/top*100}%"></span></div></div>`).join('')
+    : '<p class="empty">No spending this month.</p>';
+
+  const vals = [];
+  for (let d=1; d<=dim; d++){ const k = cur+'-'+String(d).padStart(2,'0'); vals.push(mr.filter(r=>r.t==='e'&&r.d===k).reduce((s,r)=>s+r.a,0)); }
+  const vmax = Math.max(1,...vals);
+  $('days').innerHTML = vals.map((v,i) => `<span class="${v?'':'zero'}${isNow&&i+1===soFar?' today':''}" style="height:${v/vmax*100}%" title="${mShort(cur)} ${i+1}: ${n0(v)}"></span>`).join('');
+  $('lastDay').textContent = dim;
+
+  drawList(all);
+}
+
+function drawList(all){
+  const q = $('q').value.trim().toLowerCase();
+  const list = all.filter(r => !q || (String(r.c)+' '+cat(r.c)+' '+String(r.n||'')).toLowerCase().includes(q))
+                  .slice().sort((a,b) => (b.d+(b.h||'')).localeCompare(a.d+(a.h||'')));
+  if (!list.length) { $('list').innerHTML = `<p class="empty">${q ? 'No matches.' : 'No transactions this month. Send the bot an expense and it shows up here.'}</p>`; return; }
+  let html = '', day = '';
+  list.forEach(r => {
+    if (r.d !== day) {
+      day = r.d;
+      const dt = new Date(r.d+'T12:00:00');
+      html += `<div class="day-h">${r.d === today ? 'Today' : DAYS[dt.getDay()]+', '+mShort(r.d)+' '+(+r.d.slice(8))}</div>`;
+    }
+    const sav = r.c===SAV, inc = r.t==='i' && !sav;
+    html += `<div class="row${inc?' in':''}${sav?' sav':''}"><span class="ico">${icon(r.c, r.t)}</span>
+      <span class="t">${esc(r.n || cat(r.c))}</span>
+      <span class="a num${inc?' in':''}">${r.t==='i'?'+':''}${n2(r.a)}</span>
+      <span class="s">${r.n ? esc(cat(r.c))+', ' : ''}<span class="num">${esc(r.h||'')}</span></span></div>`;
+  });
+  $('list').innerHTML = html;
+}
+
+function showState(title, msg){
+  setStamp('');
+  $('app').classList.add('hidden');
+  $('state').innerHTML = `<b>${esc(title)}</b>${esc(msg)}`;
+  $('state').classList.remove('hidden');
+}
+
+$('months').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !D) return; cur = b.dataset.k; drawMonths(); render(); });
+$('q').addEventListener('input', () => { if (D) drawList(rows.filter(r => r.d.startsWith(cur))); });
+
+// لو المفتاح في اللينك اتغيّر والصفحة مفتوحة
+window.addEventListener('hashchange', () => location.reload());
+
+// تشغيل
+(function boot(){
+  if (INLINE) { start(INLINE); return; }
+
+  const store = {
+    get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k,v){ try { localStorage.setItem(k, v); } catch (e) {} },
+    del(k){ try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get('k');
+  if (fromHash) store.set('k', fromHash);
+  const key = fromHash || store.get('k');
+  if (!key) { showState('Link incomplete', 'Send /dashboard to the bot and open the link it sends you.'); return; }
+
+  let cached = null;
+  try { cached = JSON.parse(store.get('d') || 'null'); } catch (e) {}
+  if (cached && cached.rows) start(cached); else showState('One sec', 'Loading your numbers…');
+  if (cached) setStamp('Updating…');
+
+  const ctrl = 'AbortController' in window ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl && ctrl.abort(), 30000);
+  fetch(EXEC + '?format=json&key=' + encodeURIComponent(key), { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
+    .then(r => r.json())
+    .then(d => {
+      clearTimeout(timer);
+      if (!d || d.error) {
+        store.del('d'); store.del('k');
+        showState('Wrong link', 'Send /dashboard to the bot and open the new link it sends you.');
+        return;
+      }
+      store.set('d', JSON.stringify(d));
+      start(d);
+    })
+    .catch(() => {
+      clearTimeout(timer);
+      if (cached && cached.rows) setStamp('Offline, showing last update');
+      else showState('Can’t reach your data', 'Check your internet connection and refresh the page.');
+    });
+})();
+
+</script>
+</body>
+</html>
