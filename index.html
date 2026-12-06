@@ -79,7 +79,11 @@
   .line .v{font-weight:600;text-decoration:underline;text-underline-offset:3px}
   .line .v.pos{color:#2F7A12}
 
-  .cash-pill{margin-top:auto;background:var(--forest);color:var(--white);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;gap:12px}
+  .wallet{margin-top:auto;display:grid;gap:16px;padding-top:22px}
+  .wallet .lbl{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
+  .wallet .sub{margin:8px 4px 0;font-size:.86rem;line-height:1.5;color:#24413f}
+  .cash-pill i.cur{font-style:normal;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:1.5rem}
+  .cash-pill{background:var(--forest);color:var(--white);border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 10px 24px;gap:12px}
   .cash-pill .big{font-size:2.3rem;line-height:1}
   .cash-pill i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--lime);color:var(--forest);display:grid;place-items:center}
 
@@ -176,8 +180,18 @@
 
     <div class="card sky">
       <h2>Cash on hand</h2>
-      <p class="d">Everything that came in, minus everything that went out. Savings included.</p>
-      <div class="cash-pill"><span class="big num" id="cashV"></span><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i></div>
+      <p class="d">Your pounds and dollars. Everything in, minus everything out.</p>
+      <div class="wallet">
+        <div>
+          <span class="lbl">Egyptian pounds</span>
+          <div class="cash-pill"><span class="big num" id="cashV"></span><i><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg></i></div>
+        </div>
+        <div>
+          <span class="lbl">US dollars</span>
+          <div class="cash-pill"><span class="big num" id="usdV"></span><i class="cur">$</i></div>
+          <p class="sub" id="usdD"></p>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -255,8 +269,18 @@ function start(data){
 
   const cash = rows.reduce((s,r) => s + (r.t==='i' ? r.a : -r.a), 0);
   const gold = Number(G.value) || 0;
-  $('total').textContent = n0(cash + gold);
-  $('heroP').textContent = G.grams ? `${n0(gold)} in gold and ${n0(cash)} in cash` : `${n0(cash)} in cash. No gold logged yet.`;
+  const U = data.usd || {};
+  const usdAmt = Number(U.amount) || 0, usdRate = Number(U.rate) || 0, usdEgp = Number(U.value) || 0;
+  $('total').textContent = n0(cash + gold + usdEgp);
+  const parts = [];
+  if (G.grams) parts.push(`${n0(gold)} in gold`);
+  parts.push(`${n0(cash)} in cash`);
+  if (usdAmt) parts.push(`${n0(usdEgp)} in dollars`);
+  $('heroP').textContent = parts.length > 1 ? parts.slice(0,-1).join(', ') + ' and ' + parts[parts.length-1] : parts[0];
+  $('usdV').textContent = '$' + n2(usdAmt);
+  $('usdD').textContent = usdAmt
+    ? (usdRate ? `Worth ${n0(usdEgp)} EGP at ${n2(usdRate)} per USDT on Binance P2P${U.live === false ? ' (last known rate)' : ''}.` : 'Binance rate is unavailable right now.')
+    : (usdRate ? `No dollars logged yet. 1 USDT = ${n2(usdRate)} EGP on Binance P2P.` : 'No dollars logged yet.');
   const [y,m,d] = today.split('-');
   setStamp(`${+d} ${M_SHORT[+m-1]} ${y}`);
   $('goldV').textContent = n0(gold);
