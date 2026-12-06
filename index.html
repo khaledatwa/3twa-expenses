@@ -272,11 +272,8 @@ function start(data){
   const U = data.usd || {};
   const usdAmt = Number(U.amount) || 0, usdRate = Number(U.rate) || 0, usdEgp = Number(U.value) || 0;
   $('total').textContent = n0(cash + gold + usdEgp);
-  const parts = [];
-  if (G.grams) parts.push(`${n0(gold)} in gold`);
-  parts.push(`${n0(cash)} in cash`);
-  if (usdAmt) parts.push(`${n0(usdEgp)} in dollars`);
-  $('heroP').textContent = parts.length > 1 ? parts.slice(0,-1).join(', ') + ' and ' + parts[parts.length-1] : parts[0];
+  // الكاش هنا = الجنيه + الدولار بالجنيه
+  $('heroP').textContent = G.grams ? `${n0(gold)} in gold and ${n0(cash + usdEgp)} in cash` : `${n0(cash + usdEgp)} in cash. No gold logged yet.`;
   $('usdV').textContent = '$' + n2(usdAmt);
   $('usdD').textContent = usdAmt
     ? (usdRate ? `Worth ${n0(usdEgp)} EGP at ${n2(usdRate)} per USDT on Binance P2P${U.live === false ? ' (last known rate)' : ''}.` : 'Binance rate is unavailable right now.')
@@ -285,7 +282,7 @@ function start(data){
   setStamp(`${+d} ${M_SHORT[+m-1]} ${y}`);
   $('goldV').textContent = n0(gold);
   $('goldD').textContent = G.grams
-    ? `${n2(G.grams)} g, valued at what a jeweller would pay you today.`
+    ? (G.p21 ? `${n2(G.grams)} g. Today 21K is ${n0(G.p21)} EGP per gram at the jeweller, and it updates automatically.` : `${n2(G.grams)} g. The gold price is unavailable right now.`)
     : 'No gold logged yet. Tell the bot how much gold you have and it shows up here.';
   $('goldBars').innerHTML = G.lines.map(l => `<div><span>${esc(l.karat)}K</span><span class="num">${n2(l.grams)} g</span></div>`).join('');
   $('cashV').textContent = n0(cash);
