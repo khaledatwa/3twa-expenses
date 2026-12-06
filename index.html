@@ -446,7 +446,8 @@ window.addEventListener('hashchange', () => location.reload());
     .then(r => r.json())
     .then(d => {
       clearTimeout(timer);
-      if (!d || d.error) {
+      if (!d || (d.error && d.error !== 'key')) throw new Error('server');
+      if (d.error === 'key') {
         store.del('d'); store.del('k');
         showState('Wrong link', 'Send /dashboard to the bot and open the new link it sends you.');
         return;
